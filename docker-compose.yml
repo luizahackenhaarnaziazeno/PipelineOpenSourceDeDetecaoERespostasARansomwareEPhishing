@@ -1,0 +1,22 @@
+services:
+  container-alvo:
+    image: ubuntu:22.04
+    container_name: container-alvo
+    hostname: container-alvo
+    tty: true
+    command: sleep infinity
+    networks:
+      - rede_interna_isolada
+
+  container-atacante:
+    image: kalilinux/kali-rolling
+    container_name: container-atacante
+    hostname: container-atacante
+    tty: true
+    command: sleep infinity
+    networks:
+      - rede_interna_isolada
+
+networks:
+  rede_interna_isolada:
+    driver: bridge
