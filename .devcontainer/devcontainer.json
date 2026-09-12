@@ -1,0 +1,11 @@
+
+{
+  "name": "pipeline-ransomware-phishing-lab",
+  "image": "mcr.microsoft.com/devcontainers/base:jammy",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
+    }
+  },
+  "postCreateCommand": "docker compose version"
+}
