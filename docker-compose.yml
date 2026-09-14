@@ -5,6 +5,7 @@ services:
     hostname: container-alvo
     tty: true
     command: sleep infinity
+    restart: unless-stopped
     networks:
       - rede_interna_isolada
 
@@ -14,6 +15,7 @@ services:
     hostname: container-atacante
     tty: true
     command: sleep infinity
+    restart: unless-stopped
     networks:
       - rede_interna_isolada
 
