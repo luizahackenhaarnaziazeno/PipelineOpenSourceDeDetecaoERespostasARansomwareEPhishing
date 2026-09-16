@@ -1,0 +1,55 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
+
+<group name="local,syscheck,ransomware,">
+
+  <rule id="100010" level="7">
+    <if_sid>550,554</if_sid>
+    <field name="file">dados_empresa</field>
+    <description>Ransomware Behavior - Modificacao de arquivo em dados_empresa (T1486)</description>
+    <mitre>
+      <id>T1486</id>
+    </mitre>
+    <group>mitre_t1486,</group>
+  </rule>
+
+  <rule id="100011" level="12" frequency="3" timeframe="60">
+    <if_matched_sid>100010</if_matched_sid>
+    <description>Possivel Ransomware - Multiplas modificacoes de arquivo em curto intervalo (T1486)</description>
+    <mitre>
+      <id>T1486</id>
+    </mitre>
+    <group>mitre_t1486,</group>
+  </rule>
+
+</group>
+
+<group name="local,postfix,phishing,">
+
+  <rule id="100020" level="3">
+    <decoded_as>postfix-qmgr-from</decoded_as>
+    <description>Postfix - E-mail processado (metadados capturados) (T1566)</description>
+    <mitre>
+      <id>T1566</id>
+    </mitre>
+    <group>mitre_t1566,</group>
+  </rule>
+
+</group>

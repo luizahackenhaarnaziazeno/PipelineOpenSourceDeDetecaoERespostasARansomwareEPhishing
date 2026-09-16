@@ -1,0 +1,4 @@
+<decoder name="postfix-qmgr-from">
+  <parent>postfix</parent>
+  <prematch>from=</prematch>
+</decoder>
