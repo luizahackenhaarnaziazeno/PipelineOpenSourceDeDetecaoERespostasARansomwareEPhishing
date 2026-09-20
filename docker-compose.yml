@@ -19,6 +19,17 @@ services:
     networks:
       - rede_interna_isolada
 
+  isolation-forest-api:
+    build: ./pipeline/ids
+    container_name: isolation-forest-api
+    hostname: isolation-forest-api
+    restart: unless-stopped
+    networks:
+      - wazuh_net
+
 networks:
   rede_interna_isolada:
     driver: bridge
+  wazuh_net:
+    external: true
+    name: single-node_default

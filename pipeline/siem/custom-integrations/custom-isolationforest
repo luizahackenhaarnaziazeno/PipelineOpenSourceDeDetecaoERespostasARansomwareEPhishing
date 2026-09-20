@@ -1,0 +1,34 @@
+#!/bin/bash
+# Integracao Wazuh -> API do Isolation Forest
+# Recebe o alerta em JSON (arquivo), extrai features, consulta o score,
+# e grava o resultado em log para reingestao pelo Wazuh.
+
+ALERT_FILE=$1
+LOG_FILE="/var/log/isolation-forest/scores.log"
+
+mkdir -p /var/log/isolation-forest
+
+SIZE_AFTER=$(jq -r '.syscheck.size_after // 0' "$ALERT_FILE")
+SIZE_BEFORE=$(jq -r '.syscheck.size_before // 0' "$ALERT_FILE")
+EVENT=$(jq -r '.syscheck.event // ""' "$ALERT_FILE")
+PATH_ARQ=$(jq -r '.syscheck.path // ""' "$ALERT_FILE")
+RULE_ID=$(jq -r '.rule.id // ""' "$ALERT_FILE")
+
+DELTA_SIZE=$(( SIZE_AFTER > SIZE_BEFORE ? SIZE_AFTER - SIZE_BEFORE : SIZE_BEFORE - SIZE_AFTER ))
+
+case "$EVENT" in
+  added) EVENT_CODE=0 ;;
+  modified) EVENT_CODE=1 ;;
+  deleted) EVENT_CODE=2 ;;
+  *) EVENT_CODE=-1 ;;
+esac
+
+RESPOSTA=$(curl -s -X POST http://isolation-forest-api:5000/score \
+  -H "Content-Type: application/json" \
+  -d "{\"size_after\": $SIZE_AFTER, \"delta_size\": $DELTA_SIZE, \"segundos_desde_anterior\": 0, \"event_code\": $EVENT_CODE}")
+
+TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")
+
+echo "{\"timestamp\": \"$TIMESTAMP\", \"source_rule_id\": \"$RULE_ID\", \"path\": \"$PATH_ARQ\", \"event\": \"$EVENT\", \"isolation_forest\": $RESPOSTA}" >> "$LOG_FILE"
+
+exit 0
