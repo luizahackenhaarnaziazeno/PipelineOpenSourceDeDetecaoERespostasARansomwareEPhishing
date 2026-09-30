@@ -1,0 +1,21 @@
+services:
+  cassandra:
+    image: cassandra:4
+    container_name: thehive-cassandra
+    hostname: cassandra
+    restart: unless-stopped
+    environment:
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=100M
+      - CASSANDRA_CLUSTER_NAME=thehive
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    networks:
+      - thehive_internal
+
+networks:
+  thehive_internal:
+    driver: bridge
+
+volumes:
+  cassandra_data:
