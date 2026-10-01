@@ -13,9 +13,47 @@ services:
     networks:
       - thehive_internal
 
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.26
+    container_name: thehive-elasticsearch
+    hostname: elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      - xpack.security.enabled=false
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    networks:
+      - thehive_internal
+
+  thehive:
+    image: strangebee/thehive:5.2
+    container_name: thehive
+    hostname: thehive
+    restart: unless-stopped
+    depends_on:
+      - cassandra
+      - elasticsearch
+    environment:
+      - JVM_OPTS=-Xms512m -Xmx512m
+    volumes:
+      - ./config/application.conf:/etc/thehive/application.conf
+      - thehive_data:/opt/thp/files
+    ports:
+      - "9000:9000"
+    networks:
+      - thehive_internal
+      - wazuh_net
+
 networks:
   thehive_internal:
     driver: bridge
+  wazuh_net:
+    external: true
+    name: single-node_default
 
 volumes:
   cassandra_data:
+  es_data:
+  thehive_data:
