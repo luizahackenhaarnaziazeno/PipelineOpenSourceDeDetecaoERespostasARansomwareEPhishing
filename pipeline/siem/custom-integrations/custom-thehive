@@ -1,0 +1,46 @@
+#!/bin/bash
+# Integracao Wazuh -> TheHive: abre um caso para alertas de alta severidade
+# Chamada pelo wazuh-integratord com: $1 = arquivo do alerta, $2 = api_key, $3 = hook_url
+ALERT_FILE=$1
+API_KEY=$2
+HOOK_URL=$3
+LOG_FILE="/var/ossec/logs/integrations.log"
+
+RULE_ID=$(jq -r '.rule.id // ""' "$ALERT_FILE")
+RULE_DESC=$(jq -r '.rule.description // ""' "$ALERT_FILE")
+LEVEL=$(jq -r '.rule.level // 0' "$ALERT_FILE")
+AGENT=$(jq -r '.agent.name // "desconhecido"' "$ALERT_FILE")
+TS=$(jq -r '.timestamp // ""' "$ALERT_FILE")
+MITRE=$(jq -r '(.rule.mitre.id // []) | join(",")' "$ALERT_FILE")
+ARQUIVO=$(jq -r '.syscheck.path // .data.path // "n/a"' "$ALERT_FILE")
+SCORE=$(jq -r '.data.isolation_forest.anomaly_score // "n/a"' "$ALERT_FILE")
+
+# Severidade no TheHive: 1 baixa, 2 media, 3 alta, 4 critica
+if [ "$LEVEL" -ge 12 ]; then SEV=3; else SEV=2; fi
+
+DESC="- Regra Wazuh: $RULE_ID (nivel $LEVEL)
+- Agente: $AGENT
+- Horario: $TS
+- Arquivo: $ARQUIVO
+- Score Isolation Forest: $SCORE
+- Tecnica MITRE ATT&CK: $MITRE"
+
+PAYLOAD=$(jq -n \
+  --arg title "[Wazuh] $RULE_DESC" \
+  --arg desc "$DESC" \
+  --argjson sev "$SEV" \
+  --arg rule "regra-$RULE_ID" \
+  --arg agent "agente-$AGENT" \
+  --arg mitre "$MITRE" \
+  '{title:$title, description:$desc, severity:$sev, tags:(["wazuh",$rule,$agent] + ($mitre | split(",") | map(select(length>0))))}')
+
+RESPOSTA=$(curl -s -w "\n%{http_code}" -X POST "$HOOK_URL/api/v1/case" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "$PAYLOAD")
+
+HTTP_CODE=$(echo "$RESPOSTA" | tail -n1)
+NUM=$(echo "$RESPOSTA" | sed '$d' | jq -r '.number // "?"' 2>/dev/null)
+
+echo "$(date -u +%FT%TZ) custom-thehive: regra $RULE_ID -> HTTP $HTTP_CODE, caso #$NUM" >> "$LOG_FILE"
+exit 0
