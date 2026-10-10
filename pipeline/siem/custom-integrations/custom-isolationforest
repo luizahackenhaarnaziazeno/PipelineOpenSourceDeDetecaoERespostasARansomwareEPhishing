@@ -1,6 +1,6 @@
 #!/bin/bash
 # Integracao Wazuh -> API do Isolation Forest
-# Recebe o alerta em JSON (arquivo), extrai features, consulta o score,
+# Recebe o alerta em JSON (arquivo), extrai features, consulta o score
 # e grava o resultado em log para reingestao pelo Wazuh.
 
 ALERT_FILE=$1
@@ -13,6 +13,7 @@ SIZE_BEFORE=$(jq -r '.syscheck.size_before // 0' "$ALERT_FILE")
 EVENT=$(jq -r '.syscheck.event // ""' "$ALERT_FILE")
 PATH_ARQ=$(jq -r '.syscheck.path // ""' "$ALERT_FILE")
 RULE_ID=$(jq -r '.rule.id // ""' "$ALERT_FILE")
+AGENT_NAME=$(jq -r '.agent.name // ""' "$ALERT_FILE")
 
 DELTA_SIZE=$(( SIZE_AFTER > SIZE_BEFORE ? SIZE_AFTER - SIZE_BEFORE : SIZE_BEFORE - SIZE_AFTER ))
 
@@ -29,6 +30,6 @@ RESPOSTA=$(curl -s -X POST http://isolation-forest-api:5000/score \
 
 TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")
 
-echo "{\"timestamp\": \"$TIMESTAMP\", \"source_rule_id\": \"$RULE_ID\", \"path\": \"$PATH_ARQ\", \"event\": \"$EVENT\", \"isolation_forest\": $RESPOSTA}" >> "$LOG_FILE"
+echo "{\"timestamp\": \"$TIMESTAMP\", \"source_rule_id\": \"$RULE_ID\", \"agent_name\": \"$AGENT_NAME\", \"path\": \"$PATH_ARQ\", \"event\": \"$EVENT\", \"isolation_forest\": $RESPOSTA}" >> "$LOG_FILE"
 
 exit 0
