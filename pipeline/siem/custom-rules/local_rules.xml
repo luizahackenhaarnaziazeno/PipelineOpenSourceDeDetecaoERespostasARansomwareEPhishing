@@ -53,3 +53,17 @@
   </rule>
 
 </group>
+
+<group name="local,isolation_forest,ransomware,">
+
+  <rule id="100030" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="isolation_forest.is_anomaly">true</field>
+    <description>Isolation Forest - Anomalia de comportamento de arquivo detectada (T1486)</description>
+    <mitre>
+      <id>T1486</id>
+    </mitre>
+    <group>mitre_t1486,</group>
+  </rule>
+
+</group>
