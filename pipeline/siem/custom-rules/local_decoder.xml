@@ -1,4 +1,7 @@
 <decoder name="postfix-qmgr-from">
+  <use_own_name>true</use_own_name>
   <parent>postfix</parent>
-  <prematch>from=</prematch>
+  <prematch>^\w+: from=</prematch>
+  <regex>^\w+: from=\.(\.+)>, size=(\d+), nrcpt=(\d+)</regex>
+  <order>srcuser, size, nrcpt</order>
 </decoder>
