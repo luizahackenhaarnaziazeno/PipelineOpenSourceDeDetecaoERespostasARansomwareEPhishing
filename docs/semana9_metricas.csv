@@ -1,0 +1,16 @@
+cenario,trial,regra,detectado,tempo_resposta_s
+phishing,1,100020,True,3.14
+phishing,2,100020,True,1.96
+phishing,3,100020,True,0.43
+phishing,4,100020,True,0.58
+phishing,5,100020,True,0.74
+ransomware,1,100011,True,8.9
+ransomware,2,100011,True,6.87
+ransomware,3,100011,True,8.0
+ransomware,4,100011,True,8.09
+ransomware,5,100011,True,7.22
+benigno,1,100011/100030,False,
+benigno,2,100011/100030,False,
+benigno,3,100011/100030,False,
+benigno,4,100011/100030,False,
+benigno,5,100011/100030,False,
