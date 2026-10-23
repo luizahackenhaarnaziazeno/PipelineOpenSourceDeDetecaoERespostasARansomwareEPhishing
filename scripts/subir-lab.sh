@@ -17,6 +17,9 @@ docker exec container-alvo /var/ossec/bin/wazuh-control status
 echo "== 3/6: parando Dashboard do Wazuh (bug de login conhecido, so consome RAM) =="
 docker stop single-node-wazuh.dashboard-1 2>/dev/null || true
 
+echo "== 3.5/6: SSH atacante -> alvo (Ransomware-PoC) =="
+bash "$SCRIPT_DIR/provisionar-ssh.sh"
+
 echo "== 4/6: Postfix + Dovecot + Roundcube (container-alvo) =="
 bash "$SCRIPT_DIR/provisionar-container-alvo.sh"
 
