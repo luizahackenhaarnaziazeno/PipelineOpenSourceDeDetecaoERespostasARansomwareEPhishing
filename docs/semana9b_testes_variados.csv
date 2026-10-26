@@ -1,0 +1,21 @@
+grupo,trial,descricao,condicao,regra,esperado_detectar,detectado,tempo_resposta_s,conforme_esperado
+ransomware,R1,"ataque agressivo rapido (todos os arquivos, intervalo 0.1s)","intervalo=0.1s, maxfiles=todos",100011,True,True,1.63,True
+ransomware,R2,"ataque agressivo rapido (todos os arquivos, intervalo 0.1s)","intervalo=0.1s, maxfiles=todos",100011,True,True,2.02,True
+ransomware,R3,"exatamente no limiar minimo (3 arquivos, intervalo 0.5s)","intervalo=0.5s, maxfiles=3",100011,True,True,0.92,True
+ransomware,R4,"exatamente no limiar minimo (3 arquivos, intervalo 0.5s)","intervalo=0.5s, maxfiles=3",100011,True,True,1.12,True
+ransomware,R5,"abaixo do limiar (2 arquivos, intervalo 0.5s)","intervalo=0.5s, maxfiles=2",100011,False,True,0.35,False
+ransomware,R6,"evasao lenta (3 arquivos, intervalo 70s > timeframe 60s)","intervalo=70s, maxfiles=3",100011,False,False,,True
+phishing,P1,rajada de 3 e-mails quase simultaneos,3 envios consecutivos sem pausa,100020,True,True,0.11,True
+phishing,P2,rajada de 3 e-mails quase simultaneos,3 envios consecutivos sem pausa,100020,True,True,0.06,True
+phishing,P3,e-mail com corpo grande (~50KB),corpo ~50KB,100020,True,False,,False
+phishing,P4,e-mail com corpo grande (~50KB),corpo ~50KB,100020,True,False,,False
+phishing,P5,phishing concorrente com atividade benigna simultanea,email + edicao de arquivo quase ao mesmo tempo,100020,True,True,0.61,True
+benigno,B1,duas edicoes de arquivos diferentes espacadas 30s,"2 eventos dentro da janela de 60s, abaixo do limiar de 3",100011,False,True,30.13,False
+benigno,B2,duas edicoes de arquivos diferentes espacadas 30s,"2 eventos dentro da janela de 60s, abaixo do limiar de 3",100011,False,False,,True
+benigno,B3,renomear um unico arquivo sem alterar conteudo,mv isolado,100011,False,False,,True
+benigno,B4,copiar/duplicar um arquivo,cp isolado (arquivo novo),100011,False,True,-0.55,False
+ransomware,R5_v2,"abaixo do limiar (2 arquivos, intervalo 0.5s) (reteste c/ isolamento)","intervalo=0.5s, maxfiles=2",100011,False,False,,True
+benigno,B1_v2,duas edicoes de arquivos diferentes espacadas 30s (reteste c/ isolamento),"2 eventos dentro da janela de 60s, abaixo do limiar de 3",100011,False,False,,True
+benigno,B4_v2,copiar/duplicar um arquivo (reteste c/ isolamento),cp isolado (arquivo novo),100011,False,False,,True
+phishing,P3_v2,e-mail com corpo grande (~50KB) (reteste c/ isolamento),corpo ~50KB,100020,True,False,,False
+phishing,P4_v2,e-mail com corpo grande (~50KB) (reteste c/ isolamento),corpo ~50KB,100020,True,False,,False
