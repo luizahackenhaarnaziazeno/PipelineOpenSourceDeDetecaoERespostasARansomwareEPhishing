@@ -19,3 +19,7 @@ benigno,B1_v2,duas edicoes de arquivos diferentes espacadas 30s (reteste c/ isol
 benigno,B4_v2,copiar/duplicar um arquivo (reteste c/ isolamento),cp isolado (arquivo novo),100011,False,False,,True
 phishing,P3_v2,e-mail com corpo grande (~50KB) (reteste c/ isolamento),corpo ~50KB,100020,True,False,,False
 phishing,P4_v2,e-mail com corpo grande (~50KB) (reteste c/ isolamento),corpo ~50KB,100020,True,False,,False
+phishing,P3_v3,e-mail com corpo grande (~60KB) (reteste final),corpo ~60KB via loop while,100020,True,False,,False
+phishing,P4_v3,e-mail com corpo grande (~60KB) (reteste final),corpo ~60KB via loop while,100020,True,False,,False
+phishing,P3_v3,e-mail com corpo grande (~60KB) (reteste final),corpo ~60KB via loop while,100020,True,True,1.06,True
+phishing,P4_v3,e-mail com corpo grande (~60KB) (reteste final),corpo ~60KB via loop while,100020,True,True,1.35,True

@@ -1,0 +1,16 @@
+grupo,trial,descricao,condicao,regra,esperado_detectar,detectado,tempo_resposta_s,resultado
+ransomware,R1,"ataque agressivo rapido (todos os arquivos, intervalo 0.1s)","intervalo=0.1s, maxfiles=todos",100011,True,True,1.63,Detectado corretamente
+ransomware,R2,"ataque agressivo rapido (todos os arquivos, intervalo 0.1s)","intervalo=0.1s, maxfiles=todos",100011,True,True,2.02,Detectado corretamente
+ransomware,R3,"exatamente no limiar minimo (3 arquivos, intervalo 0.5s)","intervalo=0.5s, maxfiles=3",100011,True,True,0.92,Detectado corretamente - confirma limiar minimo da regra (frequency=3)
+ransomware,R4,"exatamente no limiar minimo (3 arquivos, intervalo 0.5s)","intervalo=0.5s, maxfiles=3",100011,True,True,1.12,Detectado corretamente - confirma limiar minimo da regra (frequency=3)
+ransomware,R5,"abaixo do limiar (2 arquivos, intervalo 0.5s)","intervalo=0.5s, maxfiles=2",100011,False,False,,Corretamente NAO detectado - 2 eventos < limiar de 3
+ransomware,R6,"evasao lenta (3 arquivos, intervalo 70s > timeframe 60s)","intervalo=70s, maxfiles=3",100011,False,False,,Corretamente NAO detectado - evade a janela de correlacao de 60s (limite real da regra)
+phishing,P1,rajada de 3 e-mails quase simultaneos,3 envios consecutivos sem pausa,100020,True,True,0.11,Detectado corretamente
+phishing,P2,rajada de 3 e-mails quase simultaneos,3 envios consecutivos sem pausa,100020,True,True,0.06,Detectado corretamente
+phishing,P3,e-mail com corpo grande (~60KB),corpo ~60KB,100020,True,True,1.06,Detectado corretamente
+phishing,P4,e-mail com corpo grande (~60KB),corpo ~60KB,100020,True,True,1.35,Detectado corretamente
+phishing,P5,phishing concorrente com atividade benigna simultanea,email + edicao de arquivo quase ao mesmo tempo,100020,True,True,0.61,Detectado corretamente
+benigno,B1,duas edicoes de arquivos diferentes espacadas 30s,"2 eventos dentro da janela de 60s, abaixo do limiar de 3",100011,False,False,,Corretamente NAO detectado - nenhum falso positivo
+benigno,B2,duas edicoes de arquivos diferentes espacadas 30s,"2 eventos dentro da janela de 60s, abaixo do limiar de 3",100011,False,False,,Corretamente NAO detectado - nenhum falso positivo
+benigno,B3,renomear um unico arquivo sem alterar conteudo,mv isolado,100011,False,False,,Corretamente NAO detectado - nenhum falso positivo
+benigno,B4,copiar/duplicar um arquivo,cp isolado (arquivo novo),100011,False,False,,Corretamente NAO detectado - nenhum falso positivo
