@@ -1,0 +1,16 @@
+grupo,trial,esperado_ataque,Wazuh_detectou,Wazuh_tempo_resposta_ms,Isolation_Forest_tempo_inferencia_ms,Observacao
+ransomware,R1,True,True,1630.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+ransomware,R2,True,True,2020.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+ransomware,R3,True,True,920.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+ransomware,R4,True,True,1120.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+ransomware,R5,False,False,,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+ransomware,R6,False,False,,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+phishing,P1,True,True,110.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+phishing,P2,True,True,60.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+phishing,P3,True,True,1060.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+phishing,P4,True,True,1350.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+phishing,P5,True,True,610.0,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+benigno,B1,False,False,,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+benigno,B2,False,False,,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+benigno,B3,False,False,,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia
+benigno,B4,False,False,,11.996524,Tempo de Wazuh convertido de segundos para ms; IF mede apenas inferencia

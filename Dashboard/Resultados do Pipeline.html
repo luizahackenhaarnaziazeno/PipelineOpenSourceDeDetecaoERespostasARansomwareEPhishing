@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Resultados do Pipeline</title>
+<style>
+  /* Layout: single-column report — header, KPI strip, three chart sections, benchmark table, footer notes */
+  :root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page:           #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --muted:          #898781;
+    --grid:           #e1e0d9;
+    --baseline:       #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #2a78d6; /* pipeline / own results */
+    --series-2:       #eb6834; /* market / academic benchmarks */
+    --good:           #0ca30c;
+    --good-bg:        #e4f6e4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page:           #0d0d0d;
+      --text-primary:   #f0efec;
+      --text-secondary: #c3c2b7;
+      --muted:          #898781;
+      --grid:           #2c2c2a;
+      --baseline:       #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #3987e5;
+      --series-2:       #d95926;
+      --good:           #0ca30c;
+      --good-bg:        #15291a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page:           #0d0d0d;
+    --text-primary:   #f0efec;
+    --text-secondary: #c3c2b7;
+    --muted:          #898781;
+    --grid:           #2c2c2a;
+    --baseline:       #383835;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #3987e5;
+    --series-2:       #d95926;
+    --good:           #0ca30c;
+    --good-bg:        #15291a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 64px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+  header h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; text-wrap: balance; }
+  header p { color: var(--text-secondary); margin: 0; font-size: 0.92rem; max-width: 60ch; }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card h2 { font-size: 1rem; font-weight: 700; margin: 0 0 2px; }
+  .card .sub { color: var(--muted); font-size: 0.8rem; margin: 0 0 16px; }
+
+  /* KPI strip */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+  .kpi .val { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpi .val.good { color: var(--good); }
+  .kpi .lbl { color: var(--text-secondary); font-size: 0.78rem; margin-top: 4px; }
+  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Bar rows (horizontal bars, labelled) */
+  .barrow { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+  .barrow .name { width: 150px; flex-shrink: 0; font-size: 0.82rem; color: var(--text-secondary); }
+  .barrow .track { flex: 1; min-width: 0; background: var(--grid); border-radius: 4px; height: 20px; position: relative; }
+  .barrow .fill { height: 100%; border-radius: 4px 0 0 4px; display: flex; align-items: center; }
+  .barrow .fill.full { border-radius: 4px; }
+  .barrow .valtext { font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 8px; white-space: nowrap; }
+
+  .legend { display: flex; gap: 16px; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 12px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  td.metric { font-weight: 600; width: 28%; }
+  .tablewrap { overflow-x: auto; }
+
+  /* Correlation window timeline */
+  .timeline { display: flex; flex-direction: column; gap: 14px; }
+  .tl-row { display: flex; align-items: center; gap: 12px; }
+  .tl-label { width: 190px; flex-shrink: 0; font-size: 0.8rem; color: var(--text-secondary); }
+  .tl-track { flex: 1; min-width: 0; position: relative; height: 34px; background: var(--grid); border-radius: 6px; }
+  .tl-window { position: absolute; top: 0; bottom: 0; background: rgba(42,120,214,0.15); border-left: 1px dashed var(--series-1); border-right: 1px dashed var(--series-1); }
+  .tl-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; border-radius: 50%; background: var(--series-1); }
+  .tl-dot.miss { background: var(--muted); }
+  .tl-outcome { width: 190px; flex-shrink: 0; font-size: 0.78rem; font-weight: 600; text-align: right; }
+  .tl-outcome.good { color: var(--good); }
+  .tl-outcome.neutral { color: var(--text-secondary); }
+
+  footer { color: var(--muted); font-size: 0.76rem; line-height: 1.6; border-top: 1px solid var(--grid); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Pipeline open source de detecção e resposta — Resultados</h1>
+    <p>Métricas experimentais das Baterias 1 e 2 , comparadas com os benchmarks de mercado e literatura acadêmica levantados na Seção 5.1.1.</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="val good">100%</div><div class="lbl">Taxa de detecção (15/15 ataques)</div></div>
+    <div class="kpi"><div class="val good">0%</div><div class="lbl">Falso positivo (20 execuções benignas)</div></div>
+    <div class="kpi"><div class="val">4,59 s</div><div class="lbl">Tempo médio de resposta automatizada</div></div>
+    <div class="kpi"><div class="val">~390×</div><div class="lbl">Mais rápido que a linha de base manual (1800 s)</div></div>
+  </div>
+
+  <section class="card">
+    <h2>Tempo de resposta por cenário</h2>
+    <p class="sub">Bateria 1 — média por cenário, em segundos. Linha de base manual (1800 s) incluída para escala.</p>
+    <div class="barrow">
+      <div class="name">Phishing</div>
+      <div class="track"><div class="fill full" style="width: 0.3%; background: var(--series-1);"></div></div>
+      <div class="valtext">1,37 s</div>
+    </div>
+    <div class="barrow">
+      <div class="name">Ransomware</div>
+      <div class="track"><div class="fill full" style="width: 1.7%; background: var(--series-1);"></div></div>
+      <div class="valtext">7,81 s</div>
+    </div>
+    <div class="barrow">
+      <div class="name">Linha de base manual</div>
+      <div class="track"><div class="fill full" style="width: 100%; background: var(--baseline);"></div></div>
+      <div class="valtext">1800 s</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Taxa de falso positivo — pipeline vs. literatura</h2>
+    <p class="sub">Pipeline proposto (Baterias 1+2) vs. percepções e medições reportadas em estudos acadêmicos independentes (Seção 5.1.2).</p>
+    <div class="barrow">
+      <div class="name">Pipeline proposto</div>
+      <div class="track"><div class="fill full" style="width: 1%; background: var(--series-1);"></div></div>
+      <div class="valtext">0%</div>
+    </div>
+    <div class="barrow">
+      <div class="name">Landauer et al. (2025)</div>
+      <div class="track"><div class="fill" style="width: 90%; background: var(--series-2);"></div></div>
+      <div class="valtext">&gt;90%</div>
+    </div>
+    <div class="barrow">
+      <div class="name">Alahmadi et al. (2022)</div>
+      <div class="track"><div class="fill full" style="width: 99%; background: var(--series-2);"></div></div>
+      <div class="valtext">até 99%</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Limite do mecanismo de correlação (Bateria 2)</h2>
+    <p class="sub">Janela de correlação configurada: 3 eventos em 60 s. Testes nos limites exatos do parâmetro.</p>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-label">3 eventos em 60 s</div>
+        <div class="tl-track">
+          <div class="tl-window" style="left: 2%; width: 60%;"></div>
+          <div class="tl-dot" style="left: 10%;"></div>
+          <div class="tl-dot" style="left: 35%;"></div>
+          <div class="tl-dot" style="left: 58%;"></div>
+        </div>
+        <div class="tl-outcome good">Detectado</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">2 eventos em 60 s</div>
+        <div class="tl-track">
+          <div class="tl-window" style="left: 2%; width: 60%;"></div>
+          <div class="tl-dot miss" style="left: 15%;"></div>
+          <div class="tl-dot miss" style="left: 45%;"></div>
+        </div>
+        <div class="tl-outcome neutral">Não detectado</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Eventos espaçados &gt;70 s</div>
+        <div class="tl-track">
+          <div class="tl-window" style="left: 2%; width: 60%;"></div>
+          <div class="tl-dot miss" style="left: 8%;"></div>
+          <div class="tl-dot miss" style="left: 92%;"></div>
+        </div>
+        <div class="tl-outcome neutral">Evasão (não detectado)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Tabela 5.2 — Pipeline vs. benchmarks de mercado e literatura</h2>
+    <p class="sub">Leia com a ressalva da Seção 5.1.2: as fontes de mercado medem etapas distintas do ciclo de incidente.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Métrica</th><th>Pipeline proposto (lab)</th><th>Benchmark de mercado / literatura</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="metric">Tempo de resposta a ataque</td>
+            <td>≈4,59 s em média (detecção automatizada)</td>
+            <td>MTTI + MTTC médio de 247 dias (IBM, 2026); dwell time mediano de 14 dias (Mandiant, 2026)</td>
+          </tr>
+          <tr>
+            <td class="metric">Velocidade de propagação do atacante</td>
+            <td>Não aplicável diretamente</td>
+            <td>Hand-off entre acesso inicial e afiliado de ransomware em até 30 s em alguns casos (Mandiant, 2026)</td>
+          </tr>
+          <tr>
+            <td class="metric">Taxa de falso positivo</td>
+            <td>0% (0/20 execuções benignas)</td>
+            <td>Até 99% de percepção de falso positivo entre analistas de SOC (Alahmadi, Axon e Martinovic, 2022); &gt;90% medido em rede de produção (Landauer et al., 2025)</td>
+          </tr>
+          <tr>
+            <td class="metric">Taxa de detecção</td>
+            <td>100% (15/15 execuções válidas de ataque)</td>
+            <td>Sem número único consolidado na literatura</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Dados consolidados de Resultados e Discussão do TCC2. As comparações com benchmarks de mercado medem fenômenos parcialmente diferentes do evento técnico avaliado neste trabalho .
+  </footer>
+</div>
+
+</body></html>
